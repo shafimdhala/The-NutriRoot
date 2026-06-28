@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The NutriRoot — Pure, Natural, Honest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --soil: #2F3A24;
+    --soil-deep: #1E2517;
+    --clay: #C97B4A;
+    --leaf: #6E8F4E;
+    --cream: #F6F1E4;
+    --sun: #E8B84B;
+    --ink: #232319;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Karla',sans-serif;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  a{text-decoration:none;color:inherit;}
+
+  /* ---------- ROOT LINE SIGNATURE ---------- */
+  .root-line{
+    position:absolute;
+    left:50%;
+    top:0;
+    width:2px;
+    height:100%;
+    z-index:0;
+    pointer-events:none;
+  }
+  .root-line svg{
+    position:absolute;
+    top:0; left:50%;
+    transform:translateX(-50%);
+    height:100%;
+    width:300px;
+    overflow:visible;
+  }
+  .root-path{
+    fill:none;
+    stroke:var(--leaf);
+    stroke-width:2;
+    stroke-dasharray:6 10;
+    opacity:0.35;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 6%;
+    background:rgba(246,241,228,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(47,58,36,0.08);
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-size:1.4rem;
+    font-weight:700;
+    color:var(--soil);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .logo svg{width:22px;height:22px;}
+  .nav-links{
+    display:flex;
+    gap:36px;
+    font-size:0.92rem;
+    font-weight:500;
+    color:var(--soil);
+  }
+  .nav-links a{
+    position:relative;
+    padding-bottom:4px;
+  }
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:0;
+    width:0; height:1.5px;
+    background:var(--clay);
+    transition:width 0.25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--soil);
+    color:var(--cream) !important;
+    padding:11px 22px;
+    border-radius:30px;
+    font-size:0.88rem;
+    font-weight:700;
+    transition:background 0.25s ease, transform 0.2s ease;
+  }
+  .nav-cta:hover{background:var(--leaf);transform:translateY(-1px);}
+
+  @media (max-width: 820px){
+    .nav-links{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:140px 6% 100px;
+    overflow:hidden;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(110,143,78,0.12);
+    color:var(--leaf);
+    padding:7px 16px;
+    border-radius:30px;
+    font-size:0.78rem;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    margin-bottom:28px;
+    z-index:2;
+  }
+  .eyebrow::before{
+    content:'';
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--leaf);
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 6.5vw, 5.2rem);
+    line-height:1.04;
+    color:var(--soil-deep);
+    max-width:880px;
+    z-index:2;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--clay);
+  }
+  .hero p{
+    margin-top:26px;
+    font-size:1.15rem;
+    line-height:1.6;
+    color:#4A4E3D;
+    max-width:520px;
+    z-index:2;
+  }
+  .hero-actions{
+    margin-top:40px;
+    display:flex;
+    gap:16px;
+    z-index:2;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .btn-primary{
+    background:var(--soil);
+    color:var(--cream);
+    padding:16px 32px;
+    border-radius:30px;
+    font-weight:700;
+    font-size:0.95rem;
+    transition:transform 0.2s ease, background 0.25s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .btn-primary:hover{background:var(--leaf);transform:translateY(-2px);}
+  .btn-secondary{
+    border:1.5px solid var(--soil);
+    color:var(--soil);
+    padding:16px 30px;
+    border-radius:30px;
+    font-weight:700;
+    font-size:0.95rem;
+    transition:all 0.25s ease;
+  }
+  .btn-secondary:hover{background:var(--soil);color:var(--cream);}
+
+  .hero-tag{
+    margin-top:64px;
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+    justify-content:center;
+    z-index:2;
+    font-size:0.85rem;
+    color:#6B6F5C;
+  }
+  .hero-tag span{font-weight:700;color:var(--soil-deep);}
+
+  /* root sprout under hero */
+  .sprout{
+    position:absolute;
+    bottom:-2px;
+    left:50%;
+    transform:translateX(-50%);
+    width:1px;
+    z-index:1;
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{
+    position:relative;
+    padding:110px 6%;
+    z-index:1;
+  }
+  .section-inner{
+    max-width:1160px;
+    margin:0 auto;
+    position:relative;
+  }
+  .section-label{
+    font-size:0.82rem;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--clay);
+    margin-bottom:14px;
+  }
+  .section-title{
+    font-size:clamp(1.9rem, 3.4vw, 2.7rem);
+    color:var(--soil-deep);
+    max-width:640px;
+    line-height:1.18;
+  }
+
+  /* ---------- HARVEST (products) ---------- */
+  .harvest{background:var(--soil-deep);color:var(--cream);}
+  .harvest .section-label{color:var(--sun);}
+  .harvest .section-title{color:var(--cream);}
+  .harvest-sub{color:#C8CDB8;max-width:480px;margin-top:14px;font-size:1.02rem;line-height:1.6;}
+
+  .harvest-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:24px;
+    margin-top:60px;
+  }
+  .harvest-card{
+    background:rgba(246,241,228,0.04);
+    border:1px solid rgba(246,241,228,0.12);
+    border-radius:18px;
+    padding:0 0 24px;
+    overflow:hidden;
+    transition:transform 0.3s ease, border-color 0.3s ease;
+  }
+  .harvest-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--leaf);
+  }
+  .harvest-img{
+    width:100%;
+    height:170px;
+    overflow:hidden;
+    background:linear-gradient(160deg, #3A4830, #232B1C);
+  }
+  .harvest-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .harvest-img svg{
+    width:100%;
+    height:100%;
+    display:block;
+  }
+  .harvest-body{
+    padding:22px 24px 0;
+  }
+  .harvest-card h3{
+    font-size:1.15rem;
+    color:var(--cream);
+    margin-bottom:8px;
+  }
+  .harvest-card p{
+    font-size:0.88rem;
+    color:#AEB39B;
+    line-height:1.5;
+    min-height:58px;
+  }
+  .harvest-bottom{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:18px;
+  }
+  .harvest-price{
+    font-family:'Fraunces',serif;
+    font-size:1.18rem;
+    color:var(--sun);
+    font-weight:600;
+  }
+  .harvest-price span{
+    display:block;
+    font-size:0.7rem;
+    color:#8C9078;
+    font-weight:400;
+    margin-top:2px;
+  }
+  .add-cart-btn{
+    background:var(--leaf);
+    color:var(--soil-deep);
+    border:none;
+    padding:9px 16px;
+    border-radius:30px;
+    font-size:0.78rem;
+    font-weight:700;
+    font-family:'Karla',sans-serif;
+    cursor:pointer;
+    transition:background 0.2s ease, transform 0.2s ease;
+    white-space:nowrap;
+  }
+  .add-cart-btn:hover{
+    background:var(--sun);
+    transform:translateY(-2px);
+  }
+
+  @media (max-width: 1000px){
+    .harvest-grid{grid-template-columns:repeat(2, 1fr);}
+  }
+  @media (max-width: 600px){
+    .harvest-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- PROCESS (root growth) ---------- */
+  .process{background:var(--cream);}
+  .process-flow{
+    margin-top:70px;
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .process-step{
+    display:grid;
+    grid-template-columns:80px 1fr;
+    gap:28px;
+    padding:34px 0;
+    border-bottom:1px solid rgba(47,58,36,0.12);
+    position:relative;
+  }
+  .process-step:last-child{border-bottom:none;}
+  .process-stage{
+    font-family:'Fraunces',serif;
+    font-size:0.95rem;
+    font-weight:600;
+    color:var(--leaf);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    padding-top:4px;
+  }
+  .process-text h3{
+    font-size:1.3rem;
+    color:var(--soil-deep);
+    margin-bottom:8px;
+  }
+  .process-text p{
+    color:#5A5E48;
+    font-size:0.98rem;
+    line-height:1.6;
+    max-width:560px;
+  }
+
+  /* ---------- TESTIMONIAL STRIP ---------- */
+  .strip{
+    background:var(--leaf);
+    color:var(--cream);
+    padding:80px 6%;
+    text-align:center;
+  }
+  .strip blockquote{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:clamp(1.4rem, 2.6vw, 2rem);
+    max-width:760px;
+    margin:0 auto 24px;
+    line-height:1.45;
+  }
+  .strip cite{
+    font-style:normal;
+    font-weight:700;
+    font-size:0.9rem;
+    opacity:0.85;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta-final{
+    background:var(--soil-deep);
+    color:var(--cream);
+    text-align:center;
+    padding:120px 6%;
+  }
+  .cta-final h2{
+    font-size:clamp(2.2rem, 5vw, 3.6rem);
+    line-height:1.08;
+    max-width:680px;
+    margin:0 auto 24px;
+  }
+  .cta-final p{
+    color:#C8CDB8;
+    max-width:460px;
+    margin:0 auto 40px;
+    font-size:1.05rem;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--soil-deep);
+    color:#8C9078;
+    padding:64px 6% 32px;
+    border-top:1px solid rgba(246,241,228,0.08);
+  }
+  .footer-inner{
+    max-width:1160px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:40px;
+    padding-bottom:36px;
+    border-bottom:1px solid rgba(246,241,228,0.08);
+  }
+  .footer-brand .logo{color:var(--cream);margin-bottom:14px;}
+  .footer-brand p{
+    font-size:0.9rem;
+    color:#8C9078;
+    max-width:280px;
+    line-height:1.55;
+  }
+  .footer-contact{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .footer-contact a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:0.92rem;
+    color:#C8CDB8;
+    transition:color 0.2s ease;
+  }
+  .footer-contact a:hover{color:var(--sun);}
+  .footer-contact svg{flex-shrink:0;}
+
+  .footer-social{
+    display:flex;
+    gap:14px;
+  }
+  .footer-social a{
+    width:40px;height:40px;
+    border-radius:50%;
+    border:1px solid rgba(246,241,228,0.18);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+  }
+  .footer-social a:hover{
+    background:var(--leaf);
+    border-color:var(--leaf);
+    transform:translateY(-3px);
+  }
+
+  .footer-bottom{
+    max-width:1160px;
+    margin:0 auto;
+    padding-top:24px;
+    text-align:center;
+    font-size:0.82rem;
+  }
+
+  @media (max-width: 700px){
+    .footer-inner{flex-direction:column;}
+  }
+
+  /* reveal on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--clay);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2C12 2 6 6 6 12C6 16 8.5 19 12 21C15.5 19 18 16 18 12C18 6 12 2 12 2Z" fill="#6E8F4E"/>
+      <path d="M12 21V11" stroke="#2F3A24" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    The NutriRoot
+  </div>
+  <div class="nav-links">
+    <a href="#harvest">Harvest</a>
+    <a href="#process">Our Process</a>
+    <a href="#reviews">Reviews</a>
+  </div>
+  <a href="https://wa.me/923322960755" class="nav-cta">Add to Cart</a>
+</nav>
+
+<section class="hero">
+  <div class="root-line">
+    <svg viewBox="0 0 300 1000" preserveAspectRatio="none">
+      <path class="root-path" d="M150,0 C140,150 170,250 150,400 C130,550 165,650 150,1000"/>
+    </svg>
+  </div>
+  <div class="eyebrow">100% Natural · No Additives · No Preservatives</div>
+  <h1>Pure roots, real <em>nourishment</em>.</h1>
+  <p>The NutriRoot sources honey, herbs, spices, and seeds straight from nature — nothing refined, nothing artificial, nothing in between.</p>
+  <div class="hero-actions">
+    <a href="https://wa.me/923322960755" class="btn-primary">Order on WhatsApp →</a>
+    <a href="#harvest" class="btn-secondary">See our products</a>
+  </div>
+  <div class="hero-tag">
+    <div><span>8+</span> natural staples</div>
+    <div><span>0</span> additives, ever</div>
+    <div><span>100%</span> chemical-free</div>
+  </div>
+</section>
+
+<section class="harvest" id="harvest">
+  <div class="section-inner reveal">
+    <div class="section-label">Our Products</div>
+    <h2 class="section-title">Straight from nature, nothing added.</h2>
+    <p class="harvest-sub">Eight everyday staples — honey, herbs, spices, and seeds — sourced for purity, not shelf life.</p>
+
+    <div class="harvest-grid">
+      <div class="harvest-card">
+        <div class="harvest-img">
+          <img src="images/honey.png" alt="The NutriRoot Sidr Honey jar">
+        </div>
+        <div class="harvest-body">
+        <h3>Sidr Honey</h3>
+        <p>Raw, unfiltered honey from Sidr trees — naturally rich in enzymes and antioxidants.</p>
+        <div class="harvest-bottom">
+          <div class="harvest-price">Rs. 2,200 <span>/ 500g</span></div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+        </div>
+      </div>
+
+      <div class="harvest-card">
+        <div class="harvest-img">
+          <img src="images/moringa.png" alt="The NutriRoot Moringa Powder pouch">
+        </div>
+        <div class="harvest-body">
+        <h3>Moringa Powder</h3>
+        <p>Dried and ground moringa leaves, packed with vitamins, iron, and plant protein.</p>
+        <div class="harvest-bottom">
+          <div class="harvest-price">Rs. 950 <span>/ 250g</span></div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+        </div>
+      </div>
+
+      <div class="harvest-card">
+        <div class="harvest-img">
+          <img src="images/pink-salt.png" alt="The NutriRoot Himalayan Pink Salt jar">
+        </div>
+        <div class="harvest-body">
+        <h3>Himalayan Pink Salt</h3>
+        <p>Hand-mined mineral-rich salt with no processing or anti-caking additives.</p>
+        <div class="harvest-bottom">
+          <div class="harvest-price">Rs. 450 <span>/ 500g</span></div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+        </div>
+      </div>
+
+      <div class="harvest-card">
+        <div class="harvest-img">
+          <img src="images/ginger-powder.png" alt="The NutriRoot Ginger Powder pouch">
+        </div>
+        <div class="harvest-body">
+        <h3>Ginger Powder</h3>
+        <p>Sun-dried ginger root, ground fine — warming, aromatic, and additive-free.</p>
+        <div class="harvest-bottom">
+          <div class="harvest-price">Rs. 600 <span>/ 250g</span></div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+        </div>
+      </div>
+
+      <div class="harvest-card">
+        <div class="harvest-img">
+          <img src="images/detox-tea.png" alt="The NutriRoot Detox Tea pouch">
+        </div>
+        <div class="harvest-body">
+        <h3>Detox Tea</h3>
+        <p>A herbal blend made to gently cleanse and ease digestion, caffeine-free.</p>
+        <div class="harvest-bottom">
+          <div class="harvest-price">Rs. 850 <span>/ 100g</span></div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+        </div>
+      </div>
+
+      <div class="harvest-card">
+        <div class="harvest-img">
+          <img src="images/sindhi-achaar.png" alt="The NutriRoot Mix Sindhi Achaar jar">
+        </div>
+        <div class="harvest-body">
+        <h3>Mix Sindhi Achaar</h3>
+        <p>A traditional homemade mixed pickle, made in small batches the old way.</p>
+        <div class="harvest-bottom">
+          <div class="harvest-price">Rs. 700 <span>/ 500g jar</span></div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+        </div>
+      </div>
+
+      <div class="harvest-card">
+        <div class="harvest-img">
+          <img src="images/flax-seeds.png" alt="The NutriRoot Flax Seeds pouch">
+        </div>
+        <div class="harvest-body">
+        <h3>Flax Seeds</h3>
+        <p>Whole flax seeds, naturally high in fibre and omega-3 fatty acids.</p>
+        <div class="harvest-bottom">
+          <div class="harvest-price">Rs. 500 <span>/ 250g</span></div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+        </div>
+      </div>
+
+      <div class="harvest-card">
+        <div class="harvest-img">
+          <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5C7A3E"/>
+                <stop offset="100%" stop-color="#8B6F3E"/>
+              </linearGradient>
+              <linearGradient id="pouchGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4A7A2E"/>
+                <stop offset="100%" stop-color="#6E8F4E"/>
+              </linearGradient>
+            </defs>
+            <rect width="300" height="170" fill="url(#bgGrad)" opacity="0.85"/>
+            <circle cx="40" cy="25" r="22" fill="#E8B84B" opacity="0.25"/>
+            <circle cx="270" cy="40" r="16" fill="#F6F1E4" opacity="0.15"/>
+            <ellipse cx="150" cy="158" rx="150" ry="16" fill="#1A2012" opacity="0.45"/>
+            <rect x="0" y="135" width="300" height="35" fill="#5A4226" opacity="0.55"/>
+            <rect x="0" y="135" width="300" height="4" fill="#3E2C18" opacity="0.5"/>
+
+            <path d="M114 52 Q114 44 150 44 Q186 44 186 52 L190 148 Q190 158 150 158 Q110 158 110 148 Z" fill="url(#pouchGrad)"/>
+            <path d="M114 52 L186 52 L186 64 L114 64 Z" fill="#F6F1E4"/>
+            <path d="M150 50 Q156 56 150 62 Q144 56 150 50 Z" fill="#4A7A2E"/>
+            <text x="150" y="76" font-family="Fraunces, serif" font-size="9.5" font-weight="700" fill="#2F3A24" text-anchor="middle">The NutriRoot</text>
+            <text x="150" y="86" font-family="Karla, sans-serif" font-size="4.6" fill="#6E8F4E" text-anchor="middle" letter-spacing="0.5">NOURISH YOUR LIFE</text>
+            <rect x="118" y="92" width="64" height="2" fill="#D9A65C" opacity="0.6"/>
+            <text x="150" y="106" font-family="Karla, sans-serif" font-size="11.5" font-weight="800" fill="#F6F1E4" text-anchor="middle" letter-spacing="0.5">TURMERIC</text>
+            <text x="150" y="117" font-family="Karla, sans-serif" font-size="11.5" font-weight="800" fill="#F6F1E4" text-anchor="middle" letter-spacing="0.5">POWDER</text>
+            <rect x="122" y="124" width="56" height="11" rx="5" fill="#E8B84B" opacity="0.9"/>
+            <text x="150" y="132" font-family="Karla, sans-serif" font-size="5.2" font-weight="700" fill="#3A2F12" text-anchor="middle">100% Pure &amp; Natural</text>
+            <path d="M112 52 Q112 44 150 44" stroke="#3A5E22" stroke-width="1" fill="none" opacity="0.6"/>
+
+            <ellipse cx="55" cy="148" rx="34" ry="11" fill="#5A3A1A"/>
+            <ellipse cx="55" cy="144" rx="32" ry="9" fill="#E8B84B"/>
+            <g fill="#C97B4A">
+              <ellipse cx="44" cy="142" rx="3.5" ry="2.2"/>
+              <ellipse cx="58" cy="146" rx="3.5" ry="2.2"/>
+              <ellipse cx="68" cy="141" rx="3.5" ry="2.2"/>
+              <ellipse cx="50" cy="148" rx="3.5" ry="2.2"/>
+            </g>
+
+            <g transform="translate(228,118) rotate(8)">
+              <ellipse cx="0" cy="0" rx="11" ry="20" fill="#D9A024"/>
+              <ellipse cx="0" cy="0" rx="11" ry="20" fill="none" stroke="#8C5A00" stroke-width="1" opacity="0.4"/>
+            </g>
+            <g transform="translate(248,128) rotate(-12)">
+              <ellipse cx="0" cy="0" rx="9" ry="16" fill="#C8941E"/>
+            </g>
+            <g transform="translate(238,108) rotate(20)">
+              <ellipse cx="0" cy="0" rx="8" ry="14" fill="#E8B84B"/>
+            </g>
+
+            <path d="M30 75 Q20 60 30 48" stroke="#3A5E22" stroke-width="3" fill="none" opacity="0.5" stroke-linecap="round"/>
+            <ellipse cx="26" cy="50" rx="9" ry="5" fill="#5C7A3E" opacity="0.6" transform="rotate(-30 26 50)"/>
+          </svg>
+        </div>
+        <div class="harvest-body">
+        <h3>Turmeric Powder</h3>
+        <p>Pure ground turmeric root, rich color and aroma, with no fillers mixed in.</p>
+        <div class="harvest-bottom">
+          <div class="harvest-price">Rs. 550 <span>/ 250g</span></div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="section-inner reveal">
+    <div class="section-label">How It Reaches You</div>
+    <h2 class="section-title">Three steps between nature and your kitchen.</h2>
+
+    <div class="process-flow">
+      <div class="process-step">
+        <div class="process-stage">Source</div>
+        <div class="process-text">
+          <h3>Sourced from trusted growers</h3>
+          <p>Every honey, herb, and spice comes from small, known sources we trust — not bulk wholesale stock.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-stage">Prepare</div>
+        <div class="process-text">
+          <h3>Cleaned and packed by hand</h3>
+          <p>No industrial processing, no added preservatives — just careful cleaning, drying, and sealing.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-stage">Deliver</div>
+        <div class="process-text">
+          <h3>Straight to your door</h3>
+          <p>Order on WhatsApp and we'll have it packed and delivered, anywhere we currently serve.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip" id="reviews">
+  <blockquote class="reveal">"I didn't think juice could taste different depending on the day — turns out it really can."</blockquote>
+  <cite>— Sana R., subscriber since 2024</cite>
+</section>
+
+<section class="cta-final" id="order">
+  <div class="reveal">
+    <h2>Ready to stock your kitchen the natural way?</h2>
+    <p>Message us on WhatsApp to place an order, ask about a product, or just say hello.</p>
+    <a href="https://wa.me/923322960755" class="btn-primary">Order on WhatsApp →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C12 2 6 6 6 12C6 16 8.5 19 12 21C15.5 19 18 16 18 12C18 6 12 2 12 2Z" fill="#6E8F4E"/>
+          <path d="M12 21V11" stroke="#1E2517" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        The NutriRoot
+      </div>
+      <p>Honey, herbs, spices, and seeds — sourced honestly, kept exactly as nature made them.</p>
+    </div>
+
+    <div class="footer-contact">
+      <a href="mailto:shafi.nutriroot@gmail.com">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 7L12 13L21 7" stroke="currentColor" stroke-width="1.5"/></svg>
+        shafi.nutriroot@gmail.com
+      </a>
+      <a href="https://wa.me/923322960755">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M17.5 14.4C17.2 14.2 15.8 13.5 15.5 13.4C15.3 13.3 15.1 13.3 14.9 13.5C14.7 13.8 14.2 14.4 14 14.6C13.9 14.7 13.7 14.8 13.5 14.7C12.5 14.3 11.5 13.6 10.7 12.8C10 12 9.4 11.1 9 10.2C8.9 10 9 9.8 9.1 9.7C9.4 9.4 9.8 9 10 8.7C10.1 8.5 10.1 8.3 10 8.1C9.9 7.9 9.4 6.6 9.2 6.1C9.1 5.7 8.9 5.6 8.7 5.6C8.5 5.6 8.3 5.6 8.1 5.6C7.6 5.6 7.1 5.9 6.8 6.3C6.2 7 5.9 7.9 6 8.8C6.2 10.2 6.9 11.6 8 12.9C9.3 14.5 10.9 15.7 12.8 16.4C13.7 16.7 14.6 16.8 15.4 16.5C16 16.3 16.5 15.9 16.8 15.4C17 15.1 17.1 14.7 17.1 14.4C17.1 14.4 17.6 14.5 17.5 14.4Z" fill="currentColor"/><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/></svg>
+        +92 332 2960755
+      </a>
+    </div>
+
+    <div class="footer-social">
+      <a href="#" aria-label="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#F6F1E4" stroke-width="1.4"/><circle cx="12" cy="12" r="4" stroke="#F6F1E4" stroke-width="1.4"/><circle cx="17.2" cy="6.8" r="1" fill="#F6F1E4"/></svg>
+      </a>
+      <a href="#" aria-label="Facebook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 9H16V6H14C12.3 6 11 7.3 11 9V11H9V14H11V19H14V14H16L17 11H14V9.5C14 9.2 14.2 9 14 9Z" fill="#F6F1E4"/></svg>
+      </a>
+      <a href="https://wa.me/923322960755" aria-label="WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M17.5 14.4C17.2 14.2 15.8 13.5 15.5 13.4C15.3 13.3 15.1 13.3 14.9 13.5C14.7 13.8 14.2 14.4 14 14.6C13.9 14.7 13.7 14.8 13.5 14.7C12.5 14.3 11.5 13.6 10.7 12.8C10 12 9.4 11.1 9 10.2C8.9 10 9 9.8 9.1 9.7C9.4 9.4 9.8 9 10 8.7C10.1 8.5 10.1 8.3 10 8.1C9.9 7.9 9.4 6.6 9.2 6.1C9.1 5.7 8.9 5.6 8.7 5.6C8.5 5.6 8.3 5.6 8.1 5.6C7.6 5.6 7.1 5.9 6.8 6.3C6.2 7 5.9 7.9 6 8.8C6.2 10.2 6.9 11.6 8 12.9C9.3 14.5 10.9 15.7 12.8 16.4C13.7 16.7 14.6 16.8 15.4 16.5C16 16.3 16.5 15.9 16.8 15.4C17 15.1 17.1 14.7 17.1 14.4C17.1 14.4 17.6 14.5 17.5 14.4Z" fill="#F6F1E4"/><circle cx="12" cy="12" r="9.3" stroke="#F6F1E4" stroke-width="1.4"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 The NutriRoot. Grown honestly, delivered quickly.
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); }
+    });
+  }, {threshold:0.15});
+  reveals.forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>
